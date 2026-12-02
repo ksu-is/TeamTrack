@@ -181,7 +181,7 @@ def validate_product(form, available_images, existing_id=None):
     elif stock is None:
         errors["stock"] = "Stock must be a whole number (0 or more)."
     elif stock > 100000:
-        errors["stock"] = "Stock cannot exceed 100000."
+        errors["stock"] = "Stock cannot exceed 100,000 units.."
     clean["stock"] = stock
 
     image = (form.get("image") or "placeholder.svg").strip()
