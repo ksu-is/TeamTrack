@@ -11,9 +11,8 @@ from sqlalchemy import func
 from models import Player, Product
 from utils import rupees_to_paise
 
-SPORTS = ["Cricket", "Football", "Basketball", "Badminton", "Tennis", "Athletics",
-          "Swimming", "Hockey", "Kabaddi", "Volleyball", "Table Tennis", "Yoga",
-          "Gym & Fitness"]
+SPORTS = ["Basketball", "Football", "Volleyball", "Soccer", "Baseball", "Softball",
+          "Track & Field"]
 GENDERS = ["Male", "Female", "Other"]
 MIN_AGE, MAX_AGE = 5, 100
 
