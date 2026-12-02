@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf %}
+{% block title %}Players - Sports Management System{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Players</h1>
+  <a class="btn btn-accent" href="{{ url_for('players.register') }}">Register a player</a>
+</div>
+
+<form class="row g-2 mb-3" method="get" action="{{ url_for('players.list_players') }}" role="search">
+  <div class="col-sm-8 col-md-6">
+    <label class="visually-hidden" for="q">Search players</label>
+    <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="Search by name, player ID or sport">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">Search</button>
+    {% if q %}<a class="btn btn-outline-secondary" href="{{ url_for('players.list_players') }}">Clear</a>{% endif %}
+  </div>
+</form>
+
+{% if players %}
+<div class="table-responsive">
+  <table class="table table-striped table-hover bg-white align-middle">
+    <thead><tr><th>Player ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Contact</th><th>Email</th><th>Sport</th><th>Registered</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    {% for p in players %}
+      <tr>
+        <td>{{ p.player_code }}</td><td>{{ p.full_name }}</td><td>{{ p.age }}</td><td>{{ p.gender }}</td>
+        <td>{{ p.contact }}</td><td>{{ p.email }}</td><td>{{ p.sport }}</td>
+        <td>{{ p.registration_date.strftime('%d %b %Y') }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('players.edit', player_id=p.id) }}">Edit</a>
+          <form class="d-inline" method="post" action="{{ url_for('players.delete', player_id=p.id) }}"
+                onsubmit='return confirm({{ ("Delete player " ~ p.player_code ~ " (" ~ p.full_name ~ ")? This cannot be undone.")|tojson }});'>
+            {{ csrf() }}<button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="text-muted">{{ players|length }} player{{ '' if players|length == 1 else 's' }} shown.</p>
+{% else %}
+<div class="panel empty-state">
+  {% if q %}
+    <p class="mb-2">No players match &ldquo;{{ q }}&rdquo;.</p>
+    <a href="{{ url_for('players.list_players') }}">Show all players</a>
+  {% else %}
+    <p class="mb-2">No players registered yet.</p>
+    <a class="btn btn-accent" href="{{ url_for('players.register') }}">Register the first player</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

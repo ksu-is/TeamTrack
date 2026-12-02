@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Cricket bat">
+<rect width="400" height="300" fill="#8a5a2b"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M150 215 L255 90 L275 106 L170 232 Z" fill="#ffd8a8"/><path d="M262 98 L300 55" stroke="#14213d"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Cricket bat</text>
+</svg>

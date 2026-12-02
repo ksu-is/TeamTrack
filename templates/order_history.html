@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf %}
+{% block title %}Orders - Sports Management System{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ 'All orders' if admin_view else 'Your orders' }}</h1>
+
+{% if orders %}
+<div class="table-responsive"><table class="table table-striped bg-white align-middle">
+  <thead><tr><th>Order number</th><th>Date</th>{% if admin_view %}<th>Customer</th><th>Contact</th>{% endif %}<th>Items</th><th class="text-end">Total</th><th></th></tr></thead>
+  <tbody>{% for o in orders %}
+    <tr>
+      <td>{{ o.order_number }}</td><td>{{ o.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+      {% if admin_view %}<td>{{ o.customer_name }}</td><td>{{ o.contact }}</td>{% endif %}
+      <td>{{ o.items|sum(attribute='quantity') }}</td><td class="text-end money">{{ o.total_paise|inr }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('shop.order_detail', order_number=o.order_number) }}">View</a></td>
+    </tr>{% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<div class="panel empty-state mb-4">
+  <p class="mb-2">{{ 'No orders have been placed yet.' if admin_view else 'You have not placed any orders on this device yet.' }}</p>
+  {% if not admin_view %}<a class="btn btn-accent" href="{{ url_for('shop.equipment') }}">Browse equipment</a>{% endif %}
+</div>
+{% endif %}
+
+{% if not admin_view %}
+<div class="panel mt-4" style="max-width: 36rem;">
+  <h2 class="h5">Find an order</h2>
+  <form method="post" action="{{ url_for('shop.orders') }}">
+    {{ csrf() }}
+    <div class="mb-3"><label class="form-label" for="order_number">Order number</label>
+      <input class="form-control" id="order_number" name="order_number" placeholder="ORD-20260101-ABC123" required></div>
+    <div class="mb-3"><label class="form-label" for="contact">Contact number used at checkout</label>
+      <input class="form-control" id="contact" name="contact" inputmode="tel" required></div>
+    <button class="btn btn-primary" type="submit">Find order</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

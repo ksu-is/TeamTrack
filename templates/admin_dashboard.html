@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Admin dashboard - Sports Management System{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Admin dashboard</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('admin.products') }}">Manage products</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('admin.orders') }}">All orders</a>
+  </div>
+</div>
+<section class="scoreboard row g-0 mb-4" aria-label="Summary">
+  <div class="col-6 col-md-3 cell"><div class="num">{{ player_count }}</div><div class="label">Players</div></div>
+  <div class="col-6 col-md-3 cell"><div class="num">{{ product_count }}</div><div class="label">Products</div></div>
+  <div class="col-6 col-md-3 cell"><div class="num">{{ order_count }}</div><div class="label">Orders</div></div>
+  <div class="col-6 col-md-3 cell"><div class="num" style="font-size:1.8rem">{{ revenue }}</div><div class="label">Order value</div></div>
+</section>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="panel h-100">
+    <h2 class="h5">Low-stock products (&le; {{ threshold }})</h2>
+    {% if low_stock %}<ul class="list-group list-group-flush">{% for p in low_stock %}
+      <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+        <span>{{ p.name }} <span class="{{ 'stock-out' if p.stock == 0 else 'stock-low' }}">({{ p.stock }})</span></span>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.product_edit', product_id=p.id) }}">Restock</a>
+      </li>{% endfor %}</ul>
+    {% else %}<p class="text-muted mb-0">No low-stock products.</p>{% endif %}
+  </div></div>
+  <div class="col-lg-6"><div class="panel h-100">
+    <h2 class="h5">Recent orders</h2>
+    {% if recent %}<div class="table-responsive"><table class="table table-sm mb-0">
+      <thead><tr><th>Order</th><th>Customer</th><th class="text-end">Total</th></tr></thead>
+      <tbody>{% for o in recent %}<tr>
+        <td><a href="{{ url_for('shop.order_detail', order_number=o.order_number) }}">{{ o.order_number }}</a></td>
+        <td>{{ o.customer_name }}</td><td class="text-end money">{{ o.total_paise|inr }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="text-muted mb-0">No orders yet.</p>{% endif %}
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Barbell">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><line x1="60" y1="140" x2="340" y2="140"/><rect x="95" y="90" width="22" height="100" rx="5" fill="#ff6b1a"/><rect x="123" y="105" width="16" height="70" rx="4" fill="#ff6b1a"/><rect x="283" y="90" width="22" height="100" rx="5" fill="#ff6b1a"/><rect x="261" y="105" width="16" height="70" rx="4" fill="#ff6b1a"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Barbell</text>
+</svg>

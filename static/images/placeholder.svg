@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="No image">
+<rect width="400" height="300" fill="#5c677d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><rect x="120" y="85" width="160" height="110" rx="10"/><circle cx="165" cy="125" r="14"/><path d="M130 185 L185 145 L225 175 L255 150 L280 185"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">No image</text>
+</svg>

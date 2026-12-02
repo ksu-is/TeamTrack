@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf %}
+{% block title %}Cart - Sports Management System{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Your cart</h1>
+{% if lines %}
+<div class="table-responsive">
+<table class="table bg-white align-middle">
+  <thead><tr><th>Product</th><th class="text-end">Price</th><th>Quantity</th><th class="text-end">Line total</th><th></th></tr></thead>
+  <tbody>
+  {% for line in lines %}
+    {% set p = line.product %}
+    <tr>
+      <td>
+        <div class="d-flex align-items-center gap-3">
+          <img class="cart-thumb" src="{{ url_for('static', filename='images/' ~ p.image) }}" alt=""
+               onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/placeholder.svg') }}';">
+          <div>
+            <a href="{{ url_for('shop.product_details', product_id=p.id) }}">{{ p.name }}</a>
+            {% if line.over_stock %}<div class="small stock-out">Only {{ p.stock }} in stock &ndash; lower the quantity.</div>{% endif %}
+          </div>
+        </div>
+      </td>
+      <td class="text-end money">{{ p.price_display }}</td>
+      <td>
+        <form method="post" action="{{ url_for('shop.cart_update', product_id=p.id) }}" class="d-flex gap-2">
+          {{ csrf() }}
+          <label class="visually-hidden" for="qty-{{ p.id }}">Quantity for {{ p.name }}</label>
+          <input class="form-control form-control-sm qty-input" id="qty-{{ p.id }}" name="quantity" type="number" min="1" max="{{ [p.stock, config.MAX_QTY_PER_ITEM]|min }}" value="{{ line.quantity }}" required>
+          <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+        </form>
+      </td>
+      <td class="text-end money">{{ line.line_total_paise|inr }}</td>
+      <td class="text-end">
+        <form method="post" action="{{ url_for('shop.cart_remove', product_id=p.id) }}"
+              onsubmit='return confirm({{ ("Remove " ~ p.name ~ " from your cart?")|tojson }});'>
+          {{ csrf() }}<button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<div class="row justify-content-end"><div class="col-md-5 col-lg-4">
+  <div class="panel">
+    <div class="d-flex justify-content-between"><span>Subtotal</span><span class="money">{{ subtotal|inr }}</span></div>
+    <div class="d-flex justify-content-between"><span>Delivery</span><span class="money">{{ 'Free' if delivery == 0 else delivery|inr }}</span></div>
+    {% if delivery > 0 %}<div class="small text-muted">Free delivery from {{ config.FREE_DELIVERY_THRESHOLD_PAISE|inr }}.</div>{% endif %}
+    <hr>
+    <div class="d-flex justify-content-between fw-bold fs-5"><span>Grand total</span><span class="money">{{ total|inr }}</span></div>
+    {% if blocked %}
+      <button class="btn btn-secondary w-100 mt-3" type="button" disabled>Fix quantities to continue</button>
+    {% else %}
+      <a class="btn btn-accent w-100 mt-3" href="{{ url_for('shop.checkout') }}">Proceed to checkout</a>
+    {% endif %}
+  </div>
+</div></div>
+{% else %}
+<div class="panel empty-state">
+  <p class="mb-2">Your cart is empty.</p>
+  <a class="btn btn-accent" href="{{ url_for('shop.equipment') }}">Browse equipment</a>
+</div>
+{% endif %}
+{% endblock %}

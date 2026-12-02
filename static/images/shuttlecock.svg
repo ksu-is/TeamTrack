@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Shuttlecocks">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="205" r="22" fill="#ff6b1a"/><path d="M178 195 L145 85 M222 195 L255 85 M190 190 L180 80 M210 190 L220 80 M200 188 V78"/><path d="M145 85 Q200 60 255 85"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Shuttlecocks</text>
+</svg>

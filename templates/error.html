@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Error {{ code }} - Sports Management System{% endblock %}
+{% block content %}
+<div class="panel empty-state">
+  <h1 class="h2">{{ code }}</h1>
+  <p>{{ message }}</p>
+  <a class="btn btn-accent" href="{{ url_for('index') }}">Back to home</a>
+</div>
+{% endblock %}

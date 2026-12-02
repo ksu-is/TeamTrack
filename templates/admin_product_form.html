@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf, field_error %}
+{% block title %}{{ title }} - Sports Management System{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="panel">
+  <h1 class="h3 mb-3">{{ title }}</h1>
+  <form method="post" novalidate>
+    {{ csrf() }}
+    <div class="row g-3">
+      <div class="col-md-8"><label class="form-label" for="name">Product name</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('name') }}" id="name" name="name" maxlength="100" value="{{ form.get('name', '') }}" required>
+        {{ field_error(errors, 'name') }}</div>
+      <div class="col-md-4"><label class="form-label" for="category">Category</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('category') }}" id="category" name="category" maxlength="50" value="{{ form.get('category', '') }}" required>
+        {{ field_error(errors, 'category') }}</div>
+      <div class="col-12"><label class="form-label" for="description">Description</label>
+        <textarea class="form-control {{ 'is-invalid' if errors.get('description') }}" id="description" name="description" rows="3" maxlength="500" required>{{ form.get('description', '') }}</textarea>
+        {{ field_error(errors, 'description') }}</div>
+      <div class="col-md-4"><label class="form-label" for="price">Price (&#8377;)</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('price') }}" id="price" name="price" inputmode="decimal" value="{{ form.get('price', '') }}" required>
+        {{ field_error(errors, 'price') }}</div>
+      <div class="col-md-4"><label class="form-label" for="stock">Stock quantity</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('stock') }}" id="stock" name="stock" inputmode="numeric" value="{{ form.get('stock', '') }}" required>
+        {{ field_error(errors, 'stock') }}</div>
+      <div class="col-md-4"><label class="form-label" for="image">Image</label>
+        <select class="form-select {{ 'is-invalid' if errors.get('image') }}" id="image" name="image">
+          {% for img in images %}<option value="{{ img }}" {{ 'selected' if form.get('image') == img }}>{{ img }}</option>{% endfor %}
+        </select>
+        <div class="form-text">Images come from <code>static/images</code>.</div>
+        {{ field_error(errors, 'image') }}</div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button class="btn btn-primary" type="submit">{{ 'Save changes' if product else 'Add product' }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.products') }}">Cancel</a>
+    </div>
+  </form>
+</div></div></div>
+{% endblock %}

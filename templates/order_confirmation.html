@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Order {{ order.order_number }} - Sports Management System{% endblock %}
+{% block content %}
+<div class="panel mb-4">
+  <h1 class="h3">Order {{ order.order_number }}</h1>
+  <p class="mb-1">Thank you, {{ order.customer_name }}. Keep your order number and contact number to look this order up later.</p>
+  <p class="text-muted mb-0">Placed on {{ order.created_at.strftime('%d %b %Y, %I:%M %p') }}</p>
+</div>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="table-responsive"><table class="table bg-white">
+      <thead><tr><th>Product</th><th class="text-end">Unit price</th><th class="text-end">Qty</th><th class="text-end">Line total</th></tr></thead>
+      <tbody>{% for item in order.items %}
+        <tr><td>{{ item.product_name }}</td><td class="text-end money">{{ item.unit_price_paise|inr }}</td>
+            <td class="text-end">{{ item.quantity }}</td><td class="text-end money">{{ item.line_total_paise|inr }}</td></tr>
+      {% endfor %}</tbody>
+      <tfoot>
+        <tr><td colspan="3" class="text-end">Subtotal</td><td class="text-end money">{{ order.subtotal_paise|inr }}</td></tr>
+        <tr><td colspan="3" class="text-end">Delivery</td><td class="text-end money">{{ 'Free' if order.delivery_paise == 0 else order.delivery_paise|inr }}</td></tr>
+        <tr class="fw-bold"><td colspan="3" class="text-end">Grand total</td><td class="text-end money">{{ order.total_paise|inr }}</td></tr>
+      </tfoot>
+    </table></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="panel">
+      <h2 class="h6">Delivery to</h2>
+      <p class="mb-1">{{ order.customer_name }}</p>
+      <p class="mb-1">{{ order.contact }}</p>
+      <p class="mb-0" style="white-space: pre-line;">{{ order.address }}</p>
+    </div>
+  </div>
+</div>
+<a class="btn btn-outline-primary mt-3" href="{{ url_for('shop.equipment') }}">Continue shopping</a>
+{% endblock %}

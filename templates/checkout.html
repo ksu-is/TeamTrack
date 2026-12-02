@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf, field_error %}
+{% block title %}Checkout - Sports Management System{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Checkout</h1>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="panel">
+      <h2 class="h5">Delivery details</h2>
+      <form method="post" novalidate id="checkout-form">
+        {{ csrf() }}
+        <input type="hidden" name="checkout_token" value="{{ token }}">
+        <div class="mb-3">
+          <label class="form-label" for="customer_name">Customer name</label>
+          <input class="form-control {{ 'is-invalid' if errors.get('customer_name') }}" id="customer_name" name="customer_name" maxlength="100" value="{{ form.get('customer_name', '') }}" required>
+          {{ field_error(errors, 'customer_name') }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="contact">Contact number</label>
+          <input class="form-control {{ 'is-invalid' if errors.get('contact') }}" id="contact" name="contact" inputmode="tel" placeholder="e.g. 9876543210" value="{{ form.get('contact', '') }}" required>
+          {{ field_error(errors, 'contact') }}
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="address">Delivery address</label>
+          <textarea class="form-control {{ 'is-invalid' if errors.get('address') }}" id="address" name="address" rows="3" maxlength="300" required>{{ form.get('address', '') }}</textarea>
+          {{ field_error(errors, 'address') }}
+        </div>
+        <p class="small text-muted">No payment is taken. This is a demonstration order.</p>
+        <button class="btn btn-accent" type="submit" id="place-order">Place order</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('shop.cart') }}">Back to cart</a>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="panel">
+      <h2 class="h5">Order summary</h2>
+      <ul class="list-group list-group-flush mb-2">
+        {% for line in lines %}
+        <li class="list-group-item d-flex justify-content-between px-0">
+          <span>{{ line.product.name }} &times; {{ line.quantity }}</span><span class="money">{{ line.line_total_paise|inr }}</span>
+        </li>{% endfor %}
+      </ul>
+      <div class="d-flex justify-content-between"><span>Subtotal</span><span class="money">{{ subtotal|inr }}</span></div>
+      <div class="d-flex justify-content-between"><span>Delivery</span><span class="money">{{ 'Free' if delivery == 0 else delivery|inr }}</span></div>
+      <hr>
+      <div class="d-flex justify-content-between fw-bold fs-5"><span>Grand total</span><span class="money">{{ total|inr }}</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  // Stop double-clicks from sending the form twice (the server also blocks duplicates).
+  document.getElementById('checkout-form').addEventListener('submit', function () {
+    var b = document.getElementById('place-order'); b.disabled = true; b.textContent = 'Placing order...';
+  });
+</script>
+{% endblock %}

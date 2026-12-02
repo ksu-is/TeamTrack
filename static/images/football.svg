@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Football">
+<rect width="400" height="300" fill="#1f6f43"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="140" r="70" fill="#f7f7f2" stroke="#14213d"/><path d="M200 105 L232 128 L220 165 L180 165 L168 128 Z" fill="#14213d" stroke="#14213d"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Football</text>
+</svg>

@@ -1,0 +1,11 @@
+{% macro field_error(errors, name) %}
+  {% if errors and errors.get(name) %}<div class="invalid-feedback d-block">{{ errors[name] }}</div>{% endif %}
+{% endmacro %}
+
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro stock_badge(product, threshold) %}
+  {% if product.stock == 0 %}<span class="stock-out">Out of stock</span>
+  {% elif product.stock <= threshold %}<span class="stock-low">Only {{ product.stock }} left</span>
+  {% else %}<span class="stock-in">In stock ({{ product.stock }})</span>{% endif %}
+{% endmacro %}

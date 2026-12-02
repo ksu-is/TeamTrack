@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Punching bag">
+<rect width="400" height="300" fill="#1f6f43"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M200 40 V80 M165 80 H235"/><rect x="165" y="80" width="70" height="130" rx="22" fill="#14213d"/><path d="M165 125 H235 M165 170 H235"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Punching bag</text>
+</svg>

@@ -1,0 +1,55 @@
+﻿Test Case ID,Module,Test Scenario,Test Data,Expected Result,Actual Result,Status
+TC-001,Player,Register a valid player,"Aarav Sharma, 22, Male, 9876543210, aarav@example.com, Cricket",Player saved; ID PLY-xxxx generated; success message; player appears in table,,Not executed
+TC-002,Player,Submit empty form,All fields blank,Error message under every required field; nothing saved,,Not executed
+TC-003,Player,Age below minimum,Age = 4,Error: age must be between 5 and 100,,Not executed
+TC-004,Player,Age above maximum,Age = 101,Error: age must be between 5 and 100,,Not executed
+TC-005,Player,Boundary ages accepted,"Age = 5, then age = 100 (different emails)",Both players saved,,Not executed
+TC-006,Player,Non-numeric / decimal age,"Age = abc, then 12.5",Error: age must be a whole number,,Not executed
+TC-007,Player,Invalid email,"plainaddress, a@b, a@@b.com",Error: enter a valid email address,,Not executed
+TC-008,Player,Duplicate email,Register aarav@example.com twice (second time AARAV@example.com),Second registration rejected: already registered,,Not executed
+TC-009,Player,Invalid contact number,12345; 5876543210; 98765abcde,Error: valid 10-digit mobile number,,Not executed
+TC-010,Player,Contact with +91 prefix,+91 98765-43210,Saved as 9876543210,,Not executed
+TC-011,Player,Future registration date,2999-01-01,Error: date cannot be in the future,,Not executed
+TC-012,Player,Search by name,Search: aarav,Only matching players listed,,Not executed
+TC-013,Player,Search by player ID,Search: PLY-0002,Only that player listed,,Not executed
+TC-014,Player,Search by sport,Search: badminton,Only badminton players listed,,Not executed
+TC-015,Player,Search with no match,Search: zzzz,Empty-state message 'No players match',,Not executed
+TC-016,Player,Edit player,Change age to 30 and sport to Hockey,Changes saved; success message; table shows new values,,Not executed
+TC-017,Player,Edit with another player's email,Use an email that belongs to another player,Error: already registered; no change,,Not executed
+TC-018,Player,Delete player - cancel,"Click Delete, press Cancel in the dialog",Player is NOT deleted,,Not executed
+TC-019,Player,Delete player - confirm,"Click Delete, press OK",Player removed; success message,,Not executed
+TC-020,Player,Responsive layout,Resize browser to phone width,Table scrolls sideways; navigation collapses to a menu,,Not executed
+TC-021,Equipment,View catalogue,Open /equipment,"Products show image, name, category, price and stock status",,Not executed
+TC-022,Equipment,Search products,Search: yoga,Only matching products shown,,Not executed
+TC-023,Equipment,Filter by category,Category: Cricket,Only cricket products shown,,Not executed
+TC-024,Equipment,Out-of-stock product,Open Badminton Racket Pro,'Out of stock' shown; Add to cart disabled,,Not executed
+TC-025,Equipment,Product details,Click a product,"Details page with description, price, stock, quantity box",,Not executed
+TC-026,Cart,Add to cart,"Skipping rope, quantity 2",Cart shows item; navbar badge shows 2,,Not executed
+TC-027,Cart,Add same item twice,Skipping rope +1 then +2,Quantity becomes 3,,Not executed
+TC-028,Cart,Update quantity,"Change quantity to 5, click Update",Line total and grand total recalculated,,Not executed
+TC-029,Cart,Remove item,"Click Remove, confirm",Item removed; empty-cart message if last item,,Not executed
+TC-030,Cart,Quantity zero / negative / text,"0, -1, abc",Rejected with message; cart unchanged,,Not executed
+TC-031,Cart,Quantity above stock,"Treadmill (stock 3), quantity 4",Rejected: only 3 in stock,,Not executed
+TC-032,Cart,Totals - small order,1 skipping rope (Rs 249),Subtotal Rs 249.00 + delivery Rs 99.00 = Rs 348.00,,Not executed
+TC-033,Cart,Totals - free delivery,2 dumbbell sets + 1 skipping rope,"Total Rs 3,247.00; delivery Free",,Not executed
+TC-034,Checkout,Place a valid order,"Riya Patel, 9123456780, 12 Lake Road, Nagpur 440001",Confirmation page with unique order number; cart emptied,,Not executed
+TC-035,Checkout,Stock reduces after order,Buy 3 dumbbell sets,Stock falls by 3 (check Admin > Products),,Not executed
+TC-036,Checkout,Invalid checkout fields,Blank name; contact 12345; address 'short',Field errors shown; no order created,,Not executed
+TC-037,Checkout,Empty cart checkout,Open /checkout with empty cart,Redirected to equipment page with message,,Not executed
+TC-038,Checkout,Double-click Place order,Double-click quickly,Only one order created,,Not executed
+TC-039,Checkout,Stock changed after adding to cart,"Admin lowers stock below cart quantity, then checkout",Order refused with stock message; stock unchanged,,Not executed
+TC-040,Orders,Order history,Open Orders after placing an order,Order appears in the list,,Not executed
+TC-041,Orders,Lookup by number and contact,Correct order number + contact in another browser,Order details shown,,Not executed
+TC-042,Orders,Lookup with wrong contact,"Correct number, wrong contact",'No order matches' message,,Not executed
+TC-043,Admin,Access without login,Open /admin and /admin/products,Redirected to admin login,,Not executed
+TC-044,Admin,Login with wrong password,admin / wrongpass,Error: invalid username or password,,Not executed
+TC-045,Admin,Login with correct password,Account created by create-admin,Admin dashboard opens,,Not executed
+TC-046,Admin,Add product,"Boxing Gloves, Boxing, description, 999.50, 12",Product appears in catalogue,,Not executed
+TC-047,Admin,Add product - invalid data,Price 0; stock -1; duplicate name,Errors shown; nothing saved,,Not executed
+TC-048,Admin,Edit product,Change price to 299,New price shown in catalogue,,Not executed
+TC-049,Admin,Update stock,Set stock to 50 from product list,Stock updated; low-stock list changes,,Not executed
+TC-050,Admin,Delete product,Delete a product never ordered,Product removed after confirmation,,Not executed
+TC-051,Admin,Delete ordered product,Delete a product that appears in an order,Refused with message; product kept,,Not executed
+TC-052,Admin,Logout,Click Log out,Admin pages require login again,,Not executed
+TC-053,Setup,Seed is idempotent,Run flask --app app seed twice,Second run adds 0 products,,Not executed
+TC-054,Dashboard,Home dashboard counts,Open Home after adding data,"Player count, product count, low-stock count and recent orders are correct",,Not executed

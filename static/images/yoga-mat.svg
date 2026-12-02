@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Yoga mat">
+<rect width="400" height="300" fill="#1f6f43"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><rect x="90" y="110" width="220" height="60" rx="10" fill="#ff6b1a"/><circle cx="110" cy="140" r="30"/><circle cx="110" cy="140" r="12"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Yoga mat</text>
+</svg>

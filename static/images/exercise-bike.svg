@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Exercise bike">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="200" r="32"/><path d="M140 200 L190 120 L250 120 L255 200 M190 120 L180 90 M170 90 H200 M250 120 L270 100 M255 200 H290"/><circle cx="255" cy="200" r="14" fill="#ff6b1a"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Exercise bike</text>
+</svg>

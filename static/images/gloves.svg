@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Gloves">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M140 210 V120 C140 95 175 95 175 120 V150 V105 C175 80 210 80 210 105 V150 V110 C210 85 245 85 245 110 V160 C275 150 285 185 265 210 Z" fill="#ff6b1a"/><rect x="140" y="205" width="125" height="28" rx="6"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Gloves</text>
+</svg>

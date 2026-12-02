@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Water bottle">
+<rect width="400" height="300" fill="#1f6f43"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><rect x="165" y="95" width="70" height="125" rx="16" fill="#14213d"/><rect x="180" y="65" width="40" height="30" rx="6" fill="#ff6b1a"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Water bottle</text>
+</svg>

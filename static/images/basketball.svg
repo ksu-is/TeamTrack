@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Basketball">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="200" cy="140" r="70" fill="#ff6b1a"/><path d="M130 140 H270 M200 70 V210 M150 90 C185 125 185 155 150 190 M250 90 C215 125 215 155 250 190" stroke="#14213d" stroke-width="5"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Basketball</text>
+</svg>

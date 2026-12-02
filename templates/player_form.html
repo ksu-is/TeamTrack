@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import csrf, field_error %}
+{% block title %}{{ title }} - Sports Management System{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="panel">
+  <h1 class="h3 mb-1">{{ title }}</h1>
+  {% if player %}<p class="text-muted">Player ID: <strong>{{ player.player_code }}</strong></p>
+  {% else %}<p class="text-muted">The player ID is generated automatically when you save.</p>{% endif %}
+  <form method="post" novalidate>
+    {{ csrf() }}
+    <div class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label" for="full_name">Full name</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('full_name') }}" id="full_name" name="full_name" maxlength="100" value="{{ form.get('full_name', '') }}" required>
+        {{ field_error(errors, 'full_name') }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="age">Age</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('age') }}" id="age" name="age" inputmode="numeric" value="{{ form.get('age', '') }}" required>
+        {{ field_error(errors, 'age') }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="gender">Gender</label>
+        <select class="form-select {{ 'is-invalid' if errors.get('gender') }}" id="gender" name="gender" required>
+          <option value="">Select gender</option>
+          {% for g in genders %}<option value="{{ g }}" {{ 'selected' if form.get('gender') == g }}>{{ g }}</option>{% endfor %}
+        </select>
+        {{ field_error(errors, 'gender') }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="sport">Sport</label>
+        <select class="form-select {{ 'is-invalid' if errors.get('sport') }}" id="sport" name="sport" required>
+          <option value="">Select sport</option>
+          {% for s in sports %}<option value="{{ s }}" {{ 'selected' if form.get('sport') == s }}>{{ s }}</option>{% endfor %}
+        </select>
+        {{ field_error(errors, 'sport') }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="contact">Contact number</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('contact') }}" id="contact" name="contact" inputmode="tel" placeholder="e.g. 9876543210" value="{{ form.get('contact', '') }}" required>
+        {{ field_error(errors, 'contact') }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('email') }}" id="email" name="email" type="email" placeholder="name@example.com" value="{{ form.get('email', '') }}" required>
+        {{ field_error(errors, 'email') }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="registration_date">Registration date</label>
+        <input class="form-control {{ 'is-invalid' if errors.get('registration_date') }}" id="registration_date" name="registration_date" type="date" value="{{ form.get('registration_date', '') }}">
+        <div class="form-text">Leave blank to use today's date.</div>
+        {{ field_error(errors, 'registration_date') }}
+      </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+      <button class="btn btn-primary" type="submit">{{ 'Save changes' if player else 'Register player' }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('players.list_players') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Tennis racket">
+<rect width="400" height="300" fill="#1f6f43"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="200" cy="115" rx="55" ry="65"/><path d="M200 180 L200 238" stroke="#ff6b1a"/><path d="M160 85 L240 145 M240 85 L160 145 M145 115 H255 M200 50 V180" stroke-width="3"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Tennis racket</text>
+</svg>

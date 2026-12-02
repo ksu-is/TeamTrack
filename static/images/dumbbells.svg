@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Dumbbells">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><line x1="130" y1="140" x2="270" y2="140"/><rect x="95" y="105" width="35" height="70" rx="6" fill="#ff6b1a"/><rect x="270" y="105" width="35" height="70" rx="6" fill="#ff6b1a"/><rect x="75" y="120" width="20" height="40" rx="4"/><rect x="305" y="120" width="20" height="40" rx="4"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Dumbbells</text>
+</svg>

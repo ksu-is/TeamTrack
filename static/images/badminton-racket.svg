@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Badminton racket">
+<rect width="400" height="300" fill="#14213d"/>
+<g fill="none" stroke="#f7f7f2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="200" cy="115" rx="50" ry="62"/><path d="M200 177 L200 235" stroke="#ff6b1a"/><path d="M165 90 L235 140 M235 90 L165 140 M200 55 L200 177" stroke-width="3"/></g>
+<text x="200" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#f7f7f2">Badminton racket</text>
+</svg>
